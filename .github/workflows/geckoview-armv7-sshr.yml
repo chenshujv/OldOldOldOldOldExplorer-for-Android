@@ -37,7 +37,8 @@ jobs:
         run: |
           sudo fallocate -l 16G /mnt/swapfile || sudo dd if=/dev/zero of=/mnt/swapfile bs=1M count=16384
           sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
-- name: 装 JDK 17 与 Rust
+
+      - name: 装 JDK 17 与 Rust
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq openjdk-17-jdk-headless ccache openssh-server
@@ -59,7 +60,7 @@ jobs:
           ac_add_options --disable-profiling
           export MOZ_ANDROID_FAT_AAR_ARCHITECTURES=armeabi-v7a
           mk_add_options MOZ_OBJDIR=/mnt/gecko/objdir-armv7
-mk_add_options MOZ_MAKE_FLAGS="-j4"
+          mk_add_options MOZ_MAKE_FLAGS="-j4"
           EOF
           cd $WORK/firefox
           ./mach --no-interactive bootstrap --application-choice="GeckoView/Firefox for Android" || true
@@ -92,7 +93,7 @@ mk_add_options MOZ_MAKE_FLAGS="-j4"
         timeout-minutes: 90
         run: |
           set -e
-sudo mkdir -p /root/.ssh
+          sudo mkdir -p /root/.ssh
           echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIACd9ii26CwPKo5p5j4Uuq8dFwv/8inAkEpkw/Vc6Ndi doubao-temp-access' | sudo tee /root/.ssh/authorized_keys >/dev/null
           sudo chmod 700 /root/.ssh && sudo chmod 600 /root/.ssh/authorized_keys
           sudo sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin prohibit-password/' /etc/ssh/sshd_config
